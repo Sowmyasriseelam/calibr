@@ -152,6 +152,16 @@ body {
   padding: 100px 48px 60px;
 }
 
+#hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('images/scale.png') center center / contain no-repeat;
+  opacity: 0.1;
+  pointer-events: none;
+  z-index: 0;
+}
+
 .hero-grid-overlay {
   position: absolute;
   inset: 0;
