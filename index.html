@@ -223,7 +223,6 @@
     </div>
     <div class="timeline-container">
       <div class="timeline-track">
-        <div class="timeline-line" id="timelineLine"></div>
       </div>
       <div class="timeline-nodes">
 
@@ -294,118 +293,78 @@
       <span class="section-tag">PRODUCT GALLERY</span>
       <h2 class="section-title">Every Angle.<br>Accounted For.</h2>
     </div>
-    <div class="carousel-outer">
-      <div class="carousel-track" id="carouselTrack">
+    <div class="gallery-grid">
 
-        <div class="carousel-slide active" data-label="Product">
-          <div class="slide-visual slide-visual--iso">
-            <img src="images/gallery/product.png" alt="Product" class="gallery-image" />
-          </div>
-          <div class="slide-info">
-            <div class="slide-num">01 / 07</div>
-            <h3>Product</h3>
-            <p>The complete Calibr instrument — 25cm form factor, integrated electronics, and detachable rotary arm.</p>
-          </div>
+      <div class="gallery-card reveal-slide-up">
+        <div class="gallery-visual gallery-visual--iso">
+          <img src="images/gallery/product.png" alt="Product" class="gallery-image" />
         </div>
-
-        <div class="carousel-slide" data-label="Linear Measurement">
-          <div class="slide-visual slide-visual--top">
-            <img src="images/gallery/linear.png" alt="Linear Measurement" class="gallery-image gallery-image--linear" />
-          </div>
-          <div class="slide-info">
-            <div class="slide-num">02 / 07</div>
-            <h3>Linear Measurement</h3>
-            <p>Magnetic encoder-driven length readout with ±0.1mm accuracy. Live values displayed on the OLED panel.</p>
-          </div>
+        <div class="gallery-info">
+          <h3>Product</h3>
+          <p>The complete Calibr instrument — 25cm form factor, integrated electronics, and detachable rotary arm.</p>
         </div>
-
-        <div class="carousel-slide" data-label="Angular Measurement">
-          <div class="slide-visual slide-visual--sensor">
-            <img src="images/gallery/angle.png" alt="Angular Measurement" class="gallery-image gallery-image--angle" />
-          </div>
-          <div class="slide-info">
-            <div class="slide-num">03 / 07</div>
-            <h3>Angular Measurement</h3>
-            <p>360° digital protractor with 0.09° resolution. Pivot-driven rotary arm reads angle in degrees, radians,
-              or gradians.</p>
-          </div>
-        </div>
-
-        <div class="carousel-slide" data-label="Compass">
-          <div class="slide-visual slide-visual--compass">
-            <img src="images/gallery/compass.png" alt="Compass" class="gallery-image" />
-            <div class="compass-demo" style="display:none;">
-              <div class="compass-center"></div>
-              <div class="compass-arm" id="compassArm">
-                <div class="compass-tip"></div>
-              </div>
-              <svg class="compass-arc" viewBox="0 0 300 300">
-                <circle cx="150" cy="150" r="100" fill="none" stroke="#007BFF" stroke-width="1.5" stroke-dasharray="628"
-                  stroke-dashoffset="628" id="compassCircle" />
-              </svg>
-              <div class="teeth-row">
-                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-              </div>
-            </div>
-          </div>
-          <div class="slide-info">
-            <div class="slide-num">04 / 07</div>
-            <h3>Compass</h3>
-            <p>Detachable arm with teeth-based locking. Draw arcs from 5mm to 150mm radius — no separate compass needed.
-            </p>
-          </div>
-        </div>
-
-        <div class="carousel-slide" data-label="Parallel Line">
-          <div class="slide-visual slide-visual--explode">
-
-            <img src="images/gallery/parallel.png" alt="Parallel Line" class="gallery-image gallery-image--parallel" />
-          </div>
-          <div class="slide-info">
-            <div class="slide-num">05 / 07</div>
-            <h3>Parallel Line</h3>
-            <p>Roller-wheel mechanism on the underside maintains a constant offset. Draw uniformly spaced parallel lines
-              effortlessly.</p>
-          </div>
-        </div>
-
-        <div class="carousel-slide" data-label="Digital Display">
-          <div class="slide-visual slide-visual--top">
-            <img src="images/gallery/display.png" alt="Digital Display" class="gallery-image" />
-          </div>
-          <div class="slide-info">
-            <div class="slide-num">06 / 07</div>
-            <h3>Digital Display</h3>
-            <p>High-contrast OLED panel surfaces every reading in real time — length, angle, radius, and spacing.</p>
-          </div>
-        </div>
-
-        <div class="carousel-slide" data-label="App">
-          <div class="slide-visual slide-visual--iso">
-            <img src="images/gallery/app.png" alt="App" class="gallery-image" />
-          </div>
-          <div class="slide-info">
-            <div class="slide-num">07 / 07</div>
-            <h3>App</h3>
-            <p>Companion mobile app logs measurements, exports CAD-ready data, and pushes firmware updates over
-              Bluetooth.</p>
-          </div>
-        </div>
-
       </div>
-      <div class="carousel-indicators" id="carouselDots">
-        <button class="dot active" data-index="0"></button>
-        <button class="dot" data-index="1"></button>
-        <button class="dot" data-index="2"></button>
-        <button class="dot" data-index="3"></button>
-        <button class="dot" data-index="4"></button>
-        <button class="dot" data-index="5"></button>
-        <button class="dot" data-index="6"></button>
+
+      <div class="gallery-card reveal-slide-up" data-delay="100">
+        <div class="gallery-visual gallery-visual--top">
+          <img src="images/gallery/linear.png" alt="Linear Measurement" class="gallery-image gallery-image--linear" />
+        </div>
+        <div class="gallery-info">
+          <h3>Linear Measurement</h3>
+          <p>Magnetic encoder-driven length readout with ±0.1mm accuracy. Live values displayed on the OLED panel.</p>
+        </div>
       </div>
-      <div class="carousel-nav">
-        <button class="cnav-btn" id="prevBtn">←</button>
-        <button class="cnav-btn" id="nextBtn">→</button>
+
+      <div class="gallery-card reveal-slide-up" data-delay="200">
+        <div class="gallery-visual gallery-visual--sensor">
+          <img src="images/gallery/angle.png" alt="Angular Measurement" class="gallery-image gallery-image--angle" />
+        </div>
+        <div class="gallery-info">
+          <h3>Angular Measurement</h3>
+          <p>360° digital protractor with 0.09° resolution. Pivot-driven rotary arm reads angle in degrees, radians, or gradians.</p>
+        </div>
       </div>
+
+      <div class="gallery-card reveal-slide-up" data-delay="0">
+        <div class="gallery-visual gallery-visual--compass">
+          <img src="images/gallery/compass.png" alt="Compass" class="gallery-image" />
+        </div>
+        <div class="gallery-info">
+          <h3>Compass</h3>
+          <p>Detachable arm with teeth-based locking. Draw arcs from 5mm to 150mm radius — no separate compass needed.</p>
+        </div>
+      </div>
+
+      <div class="gallery-card reveal-slide-up" data-delay="100">
+        <div class="gallery-visual gallery-visual--explode">
+          <img src="images/gallery/parallel.png" alt="Parallel Line" class="gallery-image gallery-image--parallel" />
+        </div>
+        <div class="gallery-info">
+          <h3>Parallel Line</h3>
+          <p>Roller-wheel mechanism on the underside maintains a constant offset. Draw uniformly spaced parallel lines effortlessly.</p>
+        </div>
+      </div>
+
+      <div class="gallery-card reveal-slide-up" data-delay="200">
+        <div class="gallery-visual gallery-visual--top">
+          <img src="images/gallery/display.png" alt="Digital Display" class="gallery-image" />
+        </div>
+        <div class="gallery-info">
+          <h3>Digital Display</h3>
+          <p>High-contrast OLED panel surfaces every reading in real time — length, angle, radius, and spacing.</p>
+        </div>
+      </div>
+
+      <div class="gallery-card reveal-slide-up" data-delay="0">
+        <div class="gallery-visual gallery-visual--iso">
+          <img src="images/gallery/app.png" alt="App" class="gallery-image" />
+        </div>
+        <div class="gallery-info">
+          <h3>App</h3>
+          <p>Companion mobile app logs measurements, exports CAD-ready data, and pushes firmware updates over Bluetooth.</p>
+        </div>
+      </div>
+
     </div>
   </section>
 

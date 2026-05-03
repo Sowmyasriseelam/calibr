@@ -89,6 +89,7 @@ function pauseAutoScroll() {
 
 window.addEventListener('wheel', pauseAutoScroll, { passive: true });
 window.addEventListener('touchstart', pauseAutoScroll, { passive: true });
+window.addEventListener('mousemove', pauseAutoScroll, { passive: true });
 window.addEventListener('keydown', (e) => {
   if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(e.key)) {
     pauseAutoScroll();
@@ -133,7 +134,7 @@ function updateTimeline() {
   const progress = Math.max(0, Math.min(1,
     (viewH - rect.top) / (rect.height + viewH * 0.4)
   ));
-  timelineLine.style.height = (progress * 100) + '%';
+  if (timelineLine) timelineLine.style.width = (progress) + '%';
 
   // Activate nodes as line passes them
   timelineNodes.forEach(node => {
@@ -147,81 +148,7 @@ function updateTimeline() {
 window.addEventListener('scroll', updateTimeline, { passive: true });
 updateTimeline();
 
-/* ---- CAROUSEL ---- */
-const slides       = document.querySelectorAll('.carousel-slide');
-const dots         = document.querySelectorAll('.carousel-indicators .dot');
-const prevBtn      = document.getElementById('prevBtn');
-const nextBtn      = document.getElementById('nextBtn');
-let currentSlide   = 0;
-let carouselTimer  = null;
-const SLIDE_INTERVAL = 3000;
 
-function goToSlide(idx) {
-  slides[currentSlide].classList.remove('active');
-  dots[currentSlide].classList.remove('active');
-  currentSlide = (idx + slides.length) % slides.length;
-  slides[currentSlide].classList.add('active');
-  dots[currentSlide].classList.add('active');
-}
-
-function nextSlide() { goToSlide(currentSlide + 1); }
-function prevSlide() { goToSlide(currentSlide - 1); }
-
-function startCarouselTimer() {
-  clearInterval(carouselTimer);
-  carouselTimer = setInterval(nextSlide, SLIDE_INTERVAL);
-}
-
-nextBtn.addEventListener('click', () => { nextSlide(); startCarouselTimer(); });
-prevBtn.addEventListener('click', () => { prevSlide(); startCarouselTimer(); });
-
-dots.forEach(dot => {
-  dot.addEventListener('click', () => {
-    goToSlide(parseInt(dot.dataset.index));
-    startCarouselTimer();
-  });
-});
-
-// Pause on hover
-const carouselTrack = document.getElementById('carouselTrack');
-carouselTrack.addEventListener('mouseenter', () => clearInterval(carouselTimer));
-carouselTrack.addEventListener('mouseleave', startCarouselTimer);
-
-// Touch swipe support
-let touchStartX = 0;
-carouselTrack.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
-carouselTrack.addEventListener('touchend', e => {
-  const diff = touchStartX - e.changedTouches[0].clientX;
-  if (Math.abs(diff) > 40) { diff > 0 ? nextSlide() : prevSlide(); startCarouselTimer(); }
-}, { passive: true });
-
-startCarouselTimer();
-
-/* ---- COMPASS CIRCLE ANIMATION (draw on carousel active) ---- */
-const compassCircle = document.getElementById('compassCircle');
-let compassAnimFrame = null;
-
-function animateCompass() {
-  let offset = 628;
-  const duration = 2000;
-  const start = performance.now();
-
-  function step(now) {
-    const p = Math.min((now - start) / duration, 1);
-    compassCircle.style.strokeDashoffset = 628 * (1 - p);
-    if (p < 1) compassAnimFrame = requestAnimationFrame(step);
-  }
-  compassCircle.style.strokeDashoffset = 628;
-  compassAnimFrame = requestAnimationFrame(step);
-}
-
-// Watch for slide 3 (compass) becoming active
-const slideObserver = new MutationObserver(() => {
-  if (slides[3] && slides[3].classList.contains('active')) {
-    setTimeout(animateCompass, 300);
-  }
-});
-slides.forEach(s => slideObserver.observe(s, { attributes: true, attributeFilter: ['class'] }));
 
 /* ---- EMAIL NOTIFY ---- */
 const notifyBtn = document.getElementById('notifyBtn');
@@ -286,8 +213,8 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 document.querySelectorAll('.feature-card').forEach(card => {
   card.addEventListener('mousemove', e => {
     const r = card.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width  - 0.5;
-    const y = (e.clientY - r.top)  / r.height - 0.5;
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
     // only apply tilt on front (no flip)
     const inner = card.querySelector('.card-inner');
     if (!card.matches(':hover')) return;
